@@ -6,6 +6,47 @@ import { ease } from "@/utils/motion";
 
 const CATEGORIES = [
   {
+    title: "AI Agents",
+    tags: [
+      "Agent Design",
+      "MCP Servers and Gateways",
+      "Tool Calling",
+      "Agent Skills",
+      "Multi-Agent Workflows",
+      "Prompt and Context Engineering",
+      "Evaluation",
+      "Human-in-the-Loop Approval",
+      "Claude Code",
+    ],
+  },
+  {
+    title: "Software Development",
+    tags: [
+      "Python",
+      "C",
+      "Assembly",
+      "MATLAB",
+      "Modular OOP Architecture",
+      "Event-Driven Systems",
+      "State Machines",
+      "Git",
+      "API Integration",
+      "Virtual Environments",
+      "Debugging",
+      "TypeScript",
+      "Webhooks",
+      "End-to-End Testing",
+      "Staged Rollouts",
+      "Docker",
+      "Terraform",
+      "Google Cloud",
+      "OpenFGA",
+      "OpenTelemetry",
+      "Grafana",
+      "PostHog",
+    ],
+  },
+  {
     title: "AI & Machine Learning",
     tags: [
       "Python",
@@ -56,22 +97,6 @@ const CATEGORIES = [
     ],
   },
   {
-    title: "Software Development",
-    tags: [
-      "Python (Advanced)",
-      "C",
-      "Assembly",
-      "MATLAB",
-      "Modular OOP Architecture",
-      "Event-Driven Systems",
-      "State Machines",
-      "Git",
-      "API Integration",
-      "Virtual Environments",
-      "Debugging",
-    ],
-  },
-  {
     title: "Web Development",
     tags: [
       "React 18",
@@ -103,6 +128,21 @@ const CATEGORIES = [
       "Proteus ISIS",
       "Multisim",
       "Simulink",
+    ],
+  },
+  {
+    title: "Anthropic Courses Completed",
+    wide: true,
+    tags: [
+      "Building with the Claude API",
+      "Introduction to Model Context Protocol",
+      "Model Context Protocol: Advanced Topics",
+      "Introduction to Agent Skills",
+      "Introduction to Subagents",
+      "AI Fluency for Builders",
+      "AI Fluency: Framework and Foundation",
+      "AI Capabilities and Limitations",
+      "Claude 101",
     ],
   },
 ];
@@ -140,7 +180,7 @@ function CategoryBlock({ category, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
       transition={{ duration: 0.6, ease: ease.primary, delay: index * 0.06 }}
-      className="rounded-lg p-7 transition-all duration-300"
+      className={`rounded-lg p-7 transition-all duration-300 ${category.wide ? "lg:col-span-2" : ""}`}
       style={{
         background: "linear-gradient(135deg, #0A1628 0%, #081220 100%)",
         border: "1px solid rgba(255, 107, 43, 0.1)",
