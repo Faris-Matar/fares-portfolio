@@ -23,17 +23,37 @@ const BLOCKS = [
   },
 ];
 
-const TAGS = [
-  "Claude Code",
-  "MCP",
-  "Python",
-  "TypeScript",
-  "Docker",
-  "Terraform",
-  "Google Cloud",
-  "OpenFGA",
-  "OpenTelemetry",
-  "PostHog",
+const LEARNED = [
+  {
+    title: "AI agents",
+    text: "Designing agents around real jobs: what they know, which tools they can use, and when they must ask a person. Code handles the rules, AI handles the judgement.",
+    tags: ["Hermes", "MCP", "Claude Code", "Agent Skills", "Plugins", "Agent Memory"],
+  },
+  {
+    title: "Connecting business systems",
+    text: "Linking the messaging, email, CRM, booking and finance tools a business already runs on, so information moves without anyone copying it across.",
+    tags: ["REST APIs", "Webhooks", "NATS JetStream", "Twilio", "Slack", "Gmail"],
+  },
+  {
+    title: "Shipping to production",
+    text: "Taking work from plan to live with dry runs, staging, staged rollouts and a way back if something goes wrong.",
+    tags: ["Docker", "Terraform", "Google Cloud", "Argo CD", "Temporal", "Vercel"],
+  },
+  {
+    title: "Security and permissions",
+    text: "Controlling what each agent and person can do, keeping keys away from agents, and treating outside text as untrusted.",
+    tags: ["OpenFGA", "Human Approval", "SPF, DKIM and DMARC"],
+  },
+  {
+    title: "Debugging and code review",
+    text: "Tracing failures through logs and data to the real cause, and reviewing changes for what could break before customers see it.",
+    tags: ["OpenTelemetry", "Quickwit", "Grafana", "GitHub", "End-to-End Testing"],
+  },
+  {
+    title: "Clients and product",
+    text: "Finding out how people really work, demoing early, starting with the simplest useful version, and measuring whether it helped.",
+    tags: ["Client Demos", "PostHog", "Google Ads", "Search Console", "Linear"],
+  },
 ];
 
 export default function Experience() {
@@ -80,7 +100,27 @@ export default function Experience() {
             ))}
           </div>
 
-          <FadeIn className="mt-12">
+          <FadeIn className="mt-16">
+            <h3 className="font-display font-bold text-[22px] leading-tight text-text-primary">
+              What I have learned
+            </h3>
+            <p
+              className="mt-4 font-sans text-text-muted max-w-3xl"
+              style={{ fontSize: 17, lineHeight: 1.9 }}
+            >
+              I started in the deep end and learned by shipping, working closely
+              with senior engineers who bring over a decade of experience,
+              including at Meta and Vercel.
+            </p>
+          </FadeIn>
+
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
+            {LEARNED.map((block, i) => (
+              <ExperienceBlock key={block.title} block={block} index={i} />
+            ))}
+          </div>
+
+          <FadeIn className="mt-16">
             <h3 className="font-display font-medium text-text-primary text-xl">
               How I work
             </h3>
@@ -100,12 +140,7 @@ export default function Experience() {
           </FadeIn>
 
           <FadeIn className="mt-10">
-            <div className="flex flex-wrap gap-2">
-              {TAGS.map((t) => (
-                <TagPill key={t}>{t}</TagPill>
-              ))}
-            </div>
-            <p className="mt-6 font-sans text-text-muted text-[13px]">
+            <p className="font-sans text-text-muted text-[13px]">
               Client details are left out on purpose.
             </p>
           </FadeIn>
@@ -122,7 +157,7 @@ function ExperienceBlock({ block, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
       transition={{ duration: 0.6, ease: ease.primary, delay: index * 0.06 }}
-      className="rounded-lg p-7 border border-primary/10 hover:border-primary/30 transition-colors duration-300"
+      className="rounded-lg p-7 flex flex-col border border-primary/10 hover:border-primary/30 transition-colors duration-300"
       style={{
         background: "linear-gradient(135deg, #0A1628 0%, #081220 100%)",
       }}
@@ -140,6 +175,13 @@ function ExperienceBlock({ block, index }) {
       >
         {block.text}
       </p>
+      {block.tags && (
+        <div className="mt-auto pt-6 flex flex-wrap gap-2">
+          {block.tags.map((t) => (
+            <TagPill key={t}>{t}</TagPill>
+          ))}
+        </div>
+      )}
     </motion.div>
   );
 }
