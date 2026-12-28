@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import Hero from "@/sections/Hero";
+import Experience from "@/sections/Experience";
 import Projects from "@/sections/Projects";
 import About from "@/sections/About";
 import Skills from "@/sections/Skills";
@@ -16,6 +17,7 @@ export default function HomePage() {
         />
       </Helmet>
       <Hero />
+      <Experience />
       <Projects />
       <About />
       <Skills />

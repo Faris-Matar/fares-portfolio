@@ -5,6 +5,7 @@ import { useScrollDirection } from "@/utils/useScrollDirection";
 import Button from "@/components/ui/Button";
 
 const NAV_LINKS = [
+  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
