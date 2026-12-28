@@ -9,10 +9,10 @@ export default function HomePage() {
   return (
     <>
       <Helmet>
-        <title>Fares Matar, EEE Graduate | Embedded Systems and AI Engineer</title>
+        <title>Fares Matar | Software Engineer, AI Agents</title>
         <meta
           name="description"
-          content="Portfolio of Fares Matar, Electrical and Electronic Engineering graduate specialising in embedded systems, AI pipelines, and web development."
+          content="Portfolio of Fares Matar, software engineer specialised in AI agents. First Class EEE graduate building agents and production-ready software for real businesses."
         />
       </Helmet>
       <Hero />

@@ -33,13 +33,12 @@ export const projects = [
   {
     slug: "intellisite",
     featured: false,
-    title: "IntelliSite Web Agency",
+    title: "IntelliSite Website",
     category: "Web Development / React / Production Deployment",
     description:
-      "Full production web agency website designed, coded, and deployed end to end. React, Vite, Tailwind, GSAP, Framer Motion. Real client product live on Vercel.",
+      "Web agency concept website designed, coded, and deployed end to end. React, Vite, Tailwind, GSAP, Framer Motion. Self-directed build, live on Vercel.",
     tags: ["React", "Vite", "Tailwind", "Framer Motion", "Vercel", "GSAP"],
     image: "/assets/intellisite/intelisite_1.jpeg",
-    link: "https://intellisite-website.vercel.app",
   },
   {
     slug: "parking-lot",
@@ -57,7 +56,7 @@ export const projects = [
     title: "Air Quality Monitoring PCB",
     category: "PCB Design / Mixed-Signal Electronics / ESP32",
     description:
-      "Four-layer mixed-signal PCB designed in EasyEDA. CO2, temperature, humidity, and particulate matter sensors on ESP32 with OLED display, SD card logging, and dual power management. Fabricated and validated.",
+      "Four-layer mixed-signal PCB designed in EasyEDA. CO2, temperature, humidity, and particulate matter sensors on ESP32 with OLED display, SD card logging, and dual power management. Designed from schematic to routed layout.",
     tags: ["EasyEDA", "ESP32", "4-Layer PCB", "Mixed-Signal", "Sensors", "IoT"],
     image: "/assets/pcb/pcb_3d_1.jpeg",
   },

@@ -11,6 +11,17 @@ const NAV_LINKS = [
   { id: "contact", label: "Contact" },
 ];
 
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (!el) return false;
+  if (window.__lenis) {
+    // Re-measure first: after a route change Lenis still has the old page height
+    window.__lenis.resize();
+    window.__lenis.scrollTo(el, { offset: -80 });
+  } else el.scrollIntoView({ behavior: "smooth" });
+  return true;
+}
+
 export default function Navbar() {
   const { direction, atTop } = useScrollDirection();
   const location = useLocation();
@@ -28,17 +39,16 @@ export default function Navbar() {
     setOpen(false);
     if (!onHome) {
       navigate(`/#${id}`);
-      // After nav, scroll on next tick
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el && window.__lenis) window.__lenis.scrollTo(el, { offset: -80 });
-        else if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 200);
+      // The home page mounts only after the exit transition, so wait for it
+      const deadline = Date.now() + 3000;
+      const waitForSection = () => {
+        if (scrollToSection(id) || Date.now() > deadline) return;
+        setTimeout(waitForSection, 50);
+      };
+      waitForSection();
       return;
     }
-    const el = document.getElementById(id);
-    if (el && window.__lenis) window.__lenis.scrollTo(el, { offset: -80 });
-    else if (el) el.scrollIntoView({ behavior: "smooth" });
+    scrollToSection(id);
   };
 
   return (
