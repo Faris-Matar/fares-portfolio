@@ -4,16 +4,16 @@ import StatCard from "@/components/ui/StatCard";
 import Button from "@/components/ui/Button";
 
 const STATS = [
-  { figure: "1st", label: "First Class Honours" },
-  { figure: "5+", label: "Projects Shipped Under Real Constraints" },
-  { figure: "Full Stack", label: "Hardware to Deployed Product" },
+  { figure: "1st", label: "First Class Honours, Top of My Batch" },
+  { figure: "Prize", label: "Course Director's Prize for Excellence" },
+  { figure: "Full Stack", label: "From Microcontrollers to AI Agents" },
   { figure: "Always On", label: "The AI Guy in Every Room" },
 ];
 
 const COPY = [
-  "I graduated with First Class Honours in Electrical and Electronic Engineering from Coventry University. I am genuinely passionate about AI and the pace at which it is moving, and that shows in how I work. Among the people around me I am the one who is always on top of the latest tools, whether that is a new model, a new framework, or a new way of building something faster and smarter. People come to me when they want to know what is actually worth using.",
-  "Beyond engineering I design and deploy production-ready websites for real clients through my web agency IntelliSite, handling everything from design and development through to live deployment. Real clients, real constraints, real deadlines.",
-  "I am at the start of my career, but I do not treat it that way. I hold my work to a high standard, take full ownership of what I build, and approach every problem with the same seriousness regardless of the stakes. The goal is not just to find a role but to find the right environment where that mindset is valued and pushed further.",
+  "I am a builder at heart. I studied Electrical and Electronic Engineering at Coventry University and graduated with First Class Honours, top of my batch, with the Course Director's Prize for Excellence. The approach behind it was simple: understand the whole system, find the real cause, and test the fix until it holds.",
+  "I build AI agents the same way. Firmware and agents have more in common than people think. Both act on the real world, so both need clear limits, safe failure and proper testing. That foundation helped me pick up a new stack quickly at Carpe Lab and own projects through to production within my first three months.",
+  "I hold my work to a high standard and take full ownership of what I build. I am always testing the latest models and tools, and people come to me when they want to know what is actually worth using. The goal is simple: to become one of the best engineers in the room.",
 ];
 
 export default function About() {
