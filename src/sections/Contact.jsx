@@ -59,8 +59,7 @@ export default function Contact() {
         />
         <FadeIn delay={0.2} className="mt-6">
           <p className="font-sans text-text-muted text-lg max-w-2xl mx-auto">
-            Open to graduate roles, engineering positions, and web development
-            projects.
+            Open to AI Engineer and Forward Deployed Engineer roles.
           </p>
         </FadeIn>
 

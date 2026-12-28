@@ -93,7 +93,7 @@ export default function Hero() {
               transition={{ duration: 0.6, ease: ease.primary, delay: 0.2 }}
               className="eyebrow mb-6"
             >
-              Engineering Portfolio, 2025
+              Software Engineer, AI Agents
             </motion.p>
 
             <RevealText
@@ -117,8 +117,9 @@ export default function Hero() {
               className="font-sans text-text-muted mt-8 max-w-[480px] mx-auto lg:mx-0"
               style={{ fontSize: 18, lineHeight: 1.7 }}
             >
-              EEE Graduate. Embedded systems, AI pipelines, and production-ready
-              software. From circuit board to deployed product.
+              EEE graduate, builder at heart. AI agents and production-ready
+              software, from microcontroller logic to agents doing real work in
+              real businesses.
             </motion.p>
 
             <motion.div

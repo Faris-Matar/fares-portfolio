@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="border-t border-border">
       <div className="container-edge py-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="font-sans text-xs text-text-muted">
-          © 2025 Fares Matar. Built by me.
+          © {new Date().getFullYear()} Fares Matar. Built by me.
         </p>
         <div className="flex items-center gap-5">
           <a
@@ -21,7 +21,7 @@ export default function Footer() {
             </svg>
           </a>
           <a
-            href="https://github.com/"
+            href="https://github.com/Faris-Matar"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"

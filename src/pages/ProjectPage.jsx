@@ -1,12 +1,11 @@
 import { useState } from "react";
-import { useParams, useNavigate, Navigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import FadeIn from "@/components/motion/FadeIn";
 import RevealText from "@/components/motion/RevealText";
 import TagPill from "@/components/ui/TagPill";
 import StatCard from "@/components/ui/StatCard";
-import Button from "@/components/ui/Button";
 import Lightbox from "@/components/ui/Lightbox";
 import { getProjectBySlug } from "@/data/projectData";
 import { ease } from "@/utils/motion";
@@ -23,7 +22,6 @@ const PAGE_TAGS = {
     "PWM",
     "RTSP Streaming",
     "NumPy",
-    "Lenis",
     "CSV Data Logging",
   ],
   "signal-generator": [
@@ -82,17 +80,22 @@ const OVERVIEW = {
   "signal-generator":
     "A fully programmable waveform generator built on a PIC18F45K20 microcontroller and MCP4921 12-bit DAC. The system generates six waveform types at selectable frequencies and amplitudes through a joystick and LCD user interface. Designed, coded, assembled, and validated entirely in the lab against oscilloscope measurements. Led the team as group project leader, delivering a First Class result at 85 percent.",
   intellisite:
-    "IntelliSite is a live commercial web design agency website I designed, built, and deployed entirely from scratch. It targets premium home improvement businesses across the UK, offering cinematic conversion-led websites. Every element was produced by me including the copy, layout, animations, motion system, and deployment pipeline. It operates as a real product with real pricing and a real client enquiry flow.",
+    "IntelliSite is a self-directed build: a concept website for a web design agency, designed, built, and deployed from scratch. It is styled for premium home improvement businesses across the UK, with a cinematic, conversion-led layout. The layout, animations, motion system, and deployment pipeline were all built by me.",
   "parking-lot":
     "A real-time vehicle management system written entirely in Assembly language on a PIC18F45K20 microcontroller. The system tracks vehicles entering and exiting a parking lot, manages entry and exit gate motors, and displays available spaces on a multiplexed 4-digit 7-segment display. Designed, programmed, and validated in Proteus ISIS simulation with a full interrupt-driven architecture.",
   pcb:
-    "A four-layer mixed-signal printed circuit board designed in EasyEDA, integrating five sensor types for environmental air quality monitoring on an ESP32-WROOM-32D microcontroller. The board measures CO2, temperature, humidity, and particulate matter in real time, displays readings on an OLED screen, and logs timestamped data to an SD card. Designed with professional PCB layout practices including dedicated ground and power planes, decoupling networks, and separate analogue and digital routing.",
+    "A four-layer mixed-signal printed circuit board designed in EasyEDA, integrating five sensor types for environmental air quality monitoring on an ESP32-WROOM-32D microcontroller. The board is designed to measure CO2, temperature, humidity, and particulate matter in real time, display readings on an OLED screen, and log timestamped data to an SD card. Designed with professional PCB layout practices including dedicated ground and power planes, decoupling networks, and separate analogue and digital routing.",
 };
 
 export default function ProjectPage() {
   const { slug } = useParams();
   const project = getProjectBySlug(slug);
   const navigate = useNavigate();
+  const { key: historyKey } = useLocation();
+
+  // A direct visit has no in-site history to go back to.
+  const goBack = () =>
+    historyKey === "default" ? navigate("/") : navigate(-1);
 
   if (!project) return <Navigate to="/" replace />;
 
@@ -114,7 +117,7 @@ export default function ProjectPage() {
           className="container-edge pt-28 pb-4"
         >
           <button
-            onClick={() => navigate(-1)}
+            onClick={goBack}
             className="font-mono uppercase tracking-widest text-xs text-primary hover:text-secondary transition-colors duration-fast"
           >
             ← Back to Projects
@@ -303,7 +306,7 @@ function ProjectContent({ slug, project }) {
         <EyeTracking onOpen={open} youtubeId={project.youtubeId} />
       )}
       {slug === "signal-generator" && <SignalGenerator onOpen={open} />}
-      {slug === "intellisite" && <IntelliSite onOpen={open} link={project.link} />}
+      {slug === "intellisite" && <IntelliSite onOpen={open} />}
       {slug === "parking-lot" && <ParkingLot onOpen={open} />}
       {slug === "pcb" && <PCB onOpen={open} />}
 
@@ -600,15 +603,9 @@ function SignalGenerator({ onOpen }) {
 }
 
 /* IntelliSite */
-function IntelliSite({ onOpen, link }) {
+function IntelliSite({ onOpen }) {
   return (
     <>
-      <FadeIn className="mt-12">
-        <Button href={link} target="_blank">
-          View Live Site →
-        </Button>
-      </FadeIn>
-
       <div className="mt-16 flex flex-col gap-6">
         {[
           {
@@ -644,9 +641,9 @@ function IntelliSite({ onOpen, link }) {
         </FadeIn>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <StatCard figure="Live" label="Production Deployed on Vercel" index={0} />
-          <StatCard figure="End to End" label="Design, Code, Copy, Deployment" index={1} />
-          <StatCard figure="3 Tiers" label="Full Pricing and Service Structure" index={2} />
-          <StatCard figure="Real" label="Live Client Product" index={3} />
+          <StatCard figure="End to End" label="Design, Code, Deployment" index={1} />
+          <StatCard figure="3 Tiers" label="Pricing and Service Page Design" index={2} />
+          <StatCard figure="Self-Directed" label="Concept, Design and Build" index={3} />
         </div>
       </div>
 
@@ -674,7 +671,7 @@ function IntelliSite({ onOpen, link }) {
             {
               heading: "Contact and Conversion Flow",
               body:
-                "The contact section offers two routes: a direct discovery call booking and a contact form with a message field. An integrated chat widget provides immediate responses to common client questions about pricing, process, and timelines. The entire page is structured as a conversion funnel from hero to contact.",
+                "The contact section is designed around two routes: a discovery call booking and a contact form with a message field. An integrated chat widget is designed to answer common questions about pricing, process, and timelines. The entire page is structured as a conversion funnel from hero to contact.",
             },
           ]}
         />
@@ -684,10 +681,10 @@ function IntelliSite({ onOpen, link }) {
         Full-stack web development from design concept to live production
         deployment. React 18 component architecture with Vite build tooling.
         Advanced animation with Framer Motion and GSAP including scroll-triggered
-        sequences and micro-interactions. Conversion-focused copywriting and
-        layout design. Client-side routing, SEO meta management, and Vercel
-        deployment pipeline. Building a real commercial product end to end with
-        no team and no brief.
+        sequences and micro-interactions. Conversion-focused layout
+        design. Client-side routing, SEO meta management, and Vercel
+        deployment pipeline. A self-directed build taken from idea to live
+        deployment.
       </DemonstratesBlock>
     </>
   );
@@ -905,7 +902,7 @@ function PCB({ onOpen }) {
             {
               heading: "Sensor Data Acquisition",
               body:
-                "The BME280 sensor measures temperature, humidity, and barometric pressure over I2C at address 0x76. The SYP-12 CO2 sensor communicates over UART, returning CO2 concentration in parts per million. The particulate matter sensor connects via a dedicated cable header and reports PM2.5 and PM10 values. All three sensor interfaces are handled simultaneously by the ESP32 firmware, with each sensor read on its own polling interval. The CP2102-GMR USB to UART bridge provides the programming interface and serial monitoring connection.",
+                "The BME280 sensor measures temperature, humidity, and barometric pressure over I2C at address 0x76. The SYP-12 CO2 sensor communicates over UART, returning CO2 concentration in parts per million. The particulate matter sensor connects via a dedicated cable header and reports PM2.5 and PM10 values. All three sensor interfaces are designed to be handled simultaneously by the ESP32 firmware, with each sensor read on its own polling interval. The CP2102-GMR USB to UART bridge provides the programming interface and serial monitoring connection.",
             },
             {
               heading: "Power Management Architecture",
@@ -920,7 +917,7 @@ function PCB({ onOpen }) {
             {
               heading: "Data Display and Logging",
               body:
-                "Processed sensor readings are formatted and sent to an SSD1306 OLED display over I2C, showing live values for all measured parameters. Simultaneously the ESP32 writes timestamped data records to a microSD card over SPI using the SD card module. Each record contains a Unix timestamp and readings from all active sensors. The Wi-Fi capability of the ESP32-WROOM-32D is available for future IoT data transmission, with the antenna clearance area kept free of copper on all layers in the PCB layout.",
+                "Processed sensor readings are designed to be formatted and sent to an SSD1306 OLED display over I2C, to show live values for all measured parameters. Simultaneously the ESP32 is designed to write timestamped data records to a microSD card over SPI using the SD card module. Each record contains a Unix timestamp and readings from all active sensors. The Wi-Fi capability of the ESP32-WROOM-32D is available for future IoT data transmission, with the antenna clearance area kept free of copper on all layers in the PCB layout.",
             },
           ]}
         />
