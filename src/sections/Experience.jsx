@@ -11,7 +11,7 @@ const BLOCKS = [
   },
   {
     title: "Find the real problem",
-    text: "The problem people describe is often not the one that needs fixing. I listen on client calls, investigate and trace it to the root cause before I build. In one dry run, a daily check flagged 181 items for people to review. I fixed what was causing them and got it down to 13 before launch.",
+    text: "The problem people describe is often not the one that needs fixing. I listen on client calls, investigate and trace it to the root cause before I build. In one dry run, I cut the items needing manual review from 181 to 13.",
   },
   {
     title: "Build agents people can trust",
