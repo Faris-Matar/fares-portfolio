@@ -77,7 +77,7 @@ export default function ProjectCard({
         {project.image ? (
           <img
             src={project.image}
-            alt={project.title}
+            alt={project.imageAlt || project.title}
             loading="lazy"
             className="w-full h-full object-cover transition-transform duration-[0.5s] ease-out-quart group-hover:scale-[1.04]"
           />
@@ -100,7 +100,9 @@ export default function ProjectCard({
         <h3 className="font-display font-bold text-[22px] leading-tight text-text-primary">
           {project.title}
         </h3>
-        <p className="font-sans text-[15px] text-text-muted line-clamp-2">
+        <p
+          className={`font-sans text-[15px] text-text-muted ${project.href ? "" : "line-clamp-2"}`}
+        >
           {project.description}
         </p>
         <div className="flex flex-wrap gap-1.5 mt-1">
@@ -130,6 +132,21 @@ export default function ProjectCard({
     );
   }
 
+  if (project.href) {
+    return (
+      <motion.div {...motionProps}>
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block h-full"
+        >
+          {inner}
+        </a>
+      </motion.div>
+    );
+  }
+
   return <motion.div {...motionProps}>{inner}</motion.div>;
 }
 
@@ -148,7 +165,7 @@ function MetaCard() {
     <button
       type="button"
       onClick={goTop}
-      className="meta-card group relative block w-full text-left rounded-md overflow-hidden"
+      className="meta-card group relative block w-full h-full text-left rounded-md overflow-hidden"
       style={{
         background:
           "linear-gradient(135deg, #0A1628 0%, #0D1F35 50%, #0A1628 100%)",
@@ -163,7 +180,7 @@ function MetaCard() {
       <span aria-hidden className="meta-card__inner-bg" />
 
       {/* Content */}
-      <div className="relative z-[2] p-7 md:p-8 min-h-[220px] flex flex-col gap-3">
+      <div className="relative z-[2] p-7 md:p-8 min-h-[220px] h-full flex flex-col gap-3">
         {/* FM watermark */}
         <span
           aria-hidden

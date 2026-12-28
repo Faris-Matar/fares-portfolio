@@ -3,8 +3,11 @@ import RevealText from "@/components/motion/RevealText";
 import ProjectCard from "@/components/ui/ProjectCard";
 import { projects, thisWebsiteCard } from "@/data/projectData";
 
+/* The first card is two columns wide; the meta card fills what is left. */
+const META_SPANS = ["md:col-span-2", "md:col-span-1", "md:col-span-3"];
+
 export default function Projects() {
-  const [p1, p2, p3, p4, p5] = projects;
+  const metaSpan = META_SPANS[projects.length % 3];
 
   return (
     <section id="projects" className="relative py-[120px] overflow-hidden">
@@ -31,12 +34,19 @@ export default function Projects() {
           className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-5 auto-rows-min"
           style={{ perspective: "1000px" }}
         >
-          <ProjectCard project={p1} index={0} spanClass="md:col-span-2" />
-          <ProjectCard project={p2} index={1} spanClass="md:col-span-1" />
-          <ProjectCard project={p3} index={2} spanClass="md:col-span-1" />
-          <ProjectCard project={p4} index={3} spanClass="md:col-span-1" />
-          <ProjectCard project={p5} index={4} spanClass="md:col-span-1" />
-          <ProjectCard project={thisWebsiteCard} index={5} spanClass="md:col-span-3" />
+          {projects.map((project, i) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              index={i}
+              spanClass={i === 0 ? "md:col-span-2" : "md:col-span-1"}
+            />
+          ))}
+          <ProjectCard
+            project={thisWebsiteCard}
+            index={projects.length}
+            spanClass={metaSpan}
+          />
         </div>
       </div>
     </section>

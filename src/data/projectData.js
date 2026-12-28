@@ -1,5 +1,34 @@
 /* Project data, single source of truth for project cards and pages. */
 
+/* Cards with `published: false` are dropped from the built bundle. */
+const validator = {
+  published: false,
+  slug: null,
+  featured: false,
+  title: "GenAI Output Validator",
+  category: "AI / Multi-Agent Evaluation / Python",
+  description:
+    "Tests whether an AI's answers can be trusted. Three agents answer questions about a railway engineering document, check each answer against the source and score its consistency. Trick questions are included, and doubtful answers go to a human.",
+  tags: ["Python", "Gemini API", "Multi-Agent", "Evaluation"],
+  image: null,
+  href: null,
+};
+
+const handoff = {
+  published: true,
+  slug: null,
+  featured: false,
+  title: "Handoff",
+  category: "AI / Data Quality / React",
+  description:
+    "Cleans and scores sales leads before they reach a CRM, and flags possible duplicates and missing emails for a person to check.",
+  tags: ["React", "Vite", "Tailwind", "Gemini API"],
+  image: "/assets/handoff/handoff_results.jpg",
+  imageAlt:
+    "Handoff results table scoring sample leads and flagging the ones to check",
+  href: "https://handoff-ten-smoky.vercel.app",
+};
+
 export const projects = [
   {
     slug: "eye-tracking",
@@ -20,6 +49,8 @@ export const projects = [
     youtube: "https://youtube.com/shorts/QsjTqsgF3JQ?si=wH073ZeOO_rGLhT1",
     youtubeId: "QsjTqsgF3JQ",
   },
+  ...(validator.published ? [validator] : []),
+  ...(handoff.published ? [handoff] : []),
   {
     slug: "signal-generator",
     featured: false,
@@ -76,5 +107,5 @@ export const thisWebsiteCard = {
 };
 
 export function getProjectBySlug(slug) {
-  return projects.find((p) => p.slug === slug);
+  return projects.find((p) => p.slug && p.slug === slug);
 }
